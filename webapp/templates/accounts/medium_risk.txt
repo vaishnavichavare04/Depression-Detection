@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Medium Risk - Movie Recommendations</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+    padding: 20px;
+}
+.title {
+    font-size: 30px;
+    color: #333;
+    border-bottom: 2px solid #333;
+}
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.card {
+    background: white;
+    padding: 15px;
+    width: 250px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+}
+.card h3 {
+    margin: 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">Medium Risk - Motivational Movies</div>
+
+<div class="container">
+
+<div class="card">
+<h3>Zindagi Na Milegi Dobara</h3>
+<p>Friends rediscover life and purpose through travel.</p>
+</div>
+
+<div class="card">
+<h3>3 Idiots</h3>
+<p>Follow your passion and not societal pressure.</p>
+</div>
+
+<div class="card">
+<h3>Super 30</h3>
+<p>A teacher transforms students' lives through education.</p>
+</div>
+
+<div class="card">
+<h3>Soorarai Pottru</h3>
+<p>Man builds an airline with determination and courage.</p>
+</div>
+
+<div class="card">
+<h3>Jersey</h3>
+<p>A father returns to cricket to fulfill his dream.</p>
+</div>
+
+<div class="card">
+<h3>Mahanati</h3>
+<p>Inspiring life story of a legendary actress.</p>
+</div>
+
+<div class="card">
+<h3>Kanaa</h3>
+<p>A girl follows her dream to become a cricketer.</p>
+</div>
+
+<div class="card">
+<h3>Ventilator</h3>
+<p>Family relationships and emotional healing.</p>
+</div>
+
+</div>
+
+</body>
+</html>

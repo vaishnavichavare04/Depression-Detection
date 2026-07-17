@@ -1,0 +1,77 @@
+{%  extends 'accounts/main.html' %}
+{%load static%}
+{% block content %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Location Not Found</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, Helvetica, sans-serif;
+    background-image:url("https://static.vecteezy.com/system/resources/thumbnails/020/071/626/small/background-abstract-gradient-blue-hd-photo.jpg");
+    background-size:cover;
+    background-position:center;
+}
+
+.container{
+    background:rgba(0,0,0,0.65);
+    padding:50px;
+    border-radius:15px;
+    text-align:center;
+    color:white;
+    width:400px;
+}
+
+h1{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+p{
+    font-size:18px;
+    margin-bottom:25px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    background:#00b894;
+    color:white;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#019875;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Location Not Found</h1>
+    <p>We couldn't find the city you entered. Please try again with a valid location.</p>
+
+<!--    <a href="/">-->
+<!--        <button>Try Again</button>-->
+<!--    </a>-->
+</div>
+
+</body>
+</html>
+
+{% endblock content %}

@@ -1,0 +1,126 @@
+{% extends 'accounts/main.html' %}
+{% block content %}
+
+<style>
+    .page-wrapper {
+        min-height: 100vh;
+        padding: 40px 20px;
+
+        background: url("https://c4.wallpaperflare.com/wallpaper/253/638/452/light-background-hd-wallpaper-preview.jpg")
+                    no-repeat center center/cover;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    h2 {
+        color: white;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .result-box {
+        width: 420px;
+        padding: 30px;
+
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+
+        border-radius: 15px;
+        box-shadow: 0px 8px 25px rgba(0,0,0,0.4);
+
+        text-align: center;
+    }
+
+    .result-box p {
+        font-size: 16px;
+        margin: 10px 0;
+        color: #333;
+    }
+
+    .result-box b {
+        color: #111;
+    }
+
+    hr {
+        margin: 20px 0;
+        border: none;
+        height: 1px;
+        background: #ccc;
+    }
+
+    /* Highlight Risk */
+    .result-box p:nth-child(2) {
+        font-size: 20px;
+        font-weight: bold;
+        color: #d32f2f;
+    }
+
+    .btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 20px;
+
+        background: linear-gradient(135deg, #4CAF50, #2e7d32);
+        color: white;
+        text-decoration: none;
+
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+    }
+
+    /* 🔥 New buttons */
+    .extra-links {
+        margin-top: 20px;
+    }
+
+    .extra-links a {
+        display: inline-block;
+        margin: 8px;
+        padding: 10px 16px;
+
+        background: linear-gradient(135deg, #ff9800, #e65100);
+        color: white;
+        text-decoration: none;
+
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .extra-links a:hover {
+        transform: scale(1.05);
+    }
+
+</style>
+
+<div class="page-wrapper">
+
+    <h2>Your Assessment Result</h2>
+
+    <div class="result-box">
+        <p><b>Total Score:</b> {{ total_score }}</p>
+        <p><b>Risk Level:</b> {{ risk_level }}</p>
+
+        <hr>
+
+        <p>{{ message }}</p>
+
+        <a href="{% url 'assessment_view' %}" class="btn">Take Again</a>
+
+        <!-- 🔥 Added Section -->
+        <div class="extra-links">
+            <a href="{% url 'movies' %}">🎬 Movies</a>
+            <a href="{% url 'yt_links' %}">📺 YouTube</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

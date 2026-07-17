@@ -1,0 +1,119 @@
+{% extends 'accounts/main.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Depression Result</title>
+
+<style>
+
+body{
+font-family:'Segoe UI',sans-serif;
+margin:0;
+padding:0;
+background:linear-gradient(135deg,#11998e,#38ef7d);
+color:white;
+text-align:center;
+}
+
+/* Container */
+
+.container{
+max-width:900px;
+margin:auto;
+padding:60px 20px;
+}
+
+/* Result Card */
+
+.result-card{
+background:white;
+color:#333;
+padding:40px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Title */
+
+.result-card h1{
+color:#28a745;
+}
+
+/* Tips */
+
+.tips{
+margin-top:30px;
+text-align:left;
+}
+
+.tips li{
+margin:10px 0;
+}
+
+/* Buttons */
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:12px 25px;
+background:#28a745;
+color:white;
+text-decoration:none;
+border-radius:30px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#218838;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="result-card">
+
+<h1>Good News!</h1>
+
+<h2>Your Result: Normal Mental Health/ Low Risk</h2>
+
+<p>
+Based on the analysis of your responses, our system did detect
+significant symptoms of depression.
+</p>
+
+<p>
+However, maintaining mental well-being is very important. Below are
+some simple tips to keep your mind healthy and balanced.
+</p>
+
+<div class="tips">
+
+<h3>Tips to Maintain Good Mental Health</h3>
+
+<ul>
+<li>Maintain a healthy sleep schedule.</li>
+<li>Exercise regularly and stay physically active.</li>
+<li>Spend time with family and friends.</li>
+<li>Practice mindfulness, meditation, or relaxation techniques.</li>
+<li>Take breaks from work or study to reduce stress.</li>
+<li>Engage in hobbies or activities you enjoy.</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
+
+{% endblock content %}

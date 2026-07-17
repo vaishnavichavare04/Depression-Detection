@@ -1,0 +1,118 @@
+{% extends 'accounts/main.html' %}
+{% block content %}
+
+{% load static %}
+
+<style>
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: url("{% static 'images/bg.jpg' %}") no-repeat center center/cover;
+        min-height: 100vh;
+    }
+
+    .overlay {
+        background: rgba(0, 0, 0, 0.5);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        max-width: 700px;
+        width: 90%;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0px 8px 25px rgba(0,0,0,0.3);
+        text-align: center;
+    }
+
+    h2 {
+        color: #2e7d32;
+        margin-bottom: 10px;
+    }
+
+    .score {
+        font-size: 18px;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .status {
+        font-size: 20px;
+        font-weight: bold;
+        color: #4CAF50;
+        margin-bottom: 20px;
+    }
+
+    ul {
+        text-align: left;
+        margin-top: 20px;
+        padding-left: 20px;
+    }
+
+    ul li {
+        margin-bottom: 10px;
+        font-size: 15px;
+        color: #222;
+    }
+
+    .note {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .btn {
+        margin-top: 25px;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #4CAF50, #2e7d32);
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+    }
+</style>
+
+<div class="overlay">
+    <div class="container">
+
+        <h2>Assessment Result</h2>
+
+        <p class="score">Your Score: <strong>{{ score }}</strong></p>
+
+        <p class="status">Low Risk (Minimal Signs of Depression)</p>
+
+        <p>You are currently doing well. To maintain your mental well-being, consider the following:</p>
+
+        <ul>
+            <li>Maintain a regular sleep schedule (7–8 hours daily)</li>
+            <li>Engage in physical activity like walking, gym, or yoga</li>
+            <li>Eat a balanced and healthy diet</li>
+            <li>Stay connected with friends and family</li>
+            <li>Take short breaks and avoid overworking</li>
+            <li>Practice relaxation techniques like meditation or deep breathing</li>
+            <li>Continue doing activities that you enjoy</li>
+        </ul>
+
+        <p class="note">
+            Note: This assessment is for informational purposes only and not a medical diagnosis.
+        </p>
+
+        <a href="{% url 'home' %}" class="btn">Go Back</a>
+
+    </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,169 @@
+{%  extends 'accounts/main.html' %}
+{%load static%}
+{% block content %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Chatbot</title>
+
+    {% load static %}
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            /* 🌄 Background Image */
+            background: url("https://elements-resized.envatousercontent.com/elements-video-cover-images/06289631-c9c6-4e5a-aa04-6f87bdc23005/video_preview/video_preview_0000.jpg?w=500&cf_fit=cover&q=85&format=auto&s=698d22349cf5ad0cb621886b39a66042cea3efb8e5b574b94928a47e9f5514d0") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .chat-container {
+            width: 400px;
+            height: 600px;
+            margin: 40px auto;
+
+            /* 💎 Glass Effect */
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+
+            display: flex;
+            flex-direction: column;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: #075e54;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin: 8px 0;
+            max-width: 70%;
+            padding: 10px;
+            border-radius: 10px;
+            line-height: 1.4;
+        }
+
+        .user {
+            background: #dcf8c6;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .bot {
+            background: #ffffff;
+            margin-right: auto;
+        }
+
+        .input-area {
+            display: flex;
+            border-top: 1px solid #ccc;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .input-area button {
+            background: #075e54;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        .input-area button:hover {
+            background: #0b7d6b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+    <div class="header">🤖 Chatbot</div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Type your message..." onkeypress="handleKey(event)">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+function sendMessage() {
+    let inputField = document.getElementById("userInput");
+    let message = inputField.value;
+
+    if (message.trim() === "") return;
+
+    let messagesDiv = document.getElementById("messages");
+
+    // User message
+    messagesDiv.innerHTML += `
+        <div class="message user"><b>You:</b> ${message}</div>
+    `;
+
+    fetch("/chatbot/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": getCookie("csrftoken")
+        },
+        body: "message=" + encodeURIComponent(message)
+    })
+    .then(response => response.json())
+    .then(data => {
+        messagesDiv.innerHTML += `
+            <div class="message bot"><b>Bot:</b> ${data.response}</div>
+        `;
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    });
+
+    inputField.value = "";
+}
+
+// Enter key support
+function handleKey(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+}
+
+// CSRF
+function getCookie(name) {
+    let cookieValue = null;
+    let cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+        let cookie = cookies[i].trim();
+        if (cookie.startsWith(name + '=')) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        }
+    }
+    return cookieValue;
+}
+</script>
+
+</body>
+</html>
+
+{% endblock content %}

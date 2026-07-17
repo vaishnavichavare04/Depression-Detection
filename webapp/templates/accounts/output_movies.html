@@ -1,0 +1,197 @@
+{%  extends 'accounts/main.html' %}
+{%load static%}
+{% block content %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Recommended Movies</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-image:url("https://file.oyephoto.com/uploads/preview/studio-photo-wallpapers-download-hd-background-free-11649634741fejzs6cnza.jpg");
+    background-size:cover;
+    background-attachment:fixed;
+    background-position:center;
+}
+
+.overlay{
+<!--    background:rgba(0,0,0,0.75);-->
+    background:transparent;
+    min-height:100vh;
+    padding:40px;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:40px;
+}
+
+.category{
+    margin-bottom:40px;
+}
+
+.category h2{
+    color:#ffcc00;
+    border-bottom:2px solid #ffcc00;
+    padding-bottom:10px;
+}
+
+.movies{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+    gap:20px;
+    margin-top:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.4);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.movie-title{
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.movie-info{
+    font-size:14px;
+    color:#444;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h1>Recommended Feel-Good Movies</h1>
+
+<!-- Tamil -->
+
+<div class="category">
+<h2>Tamil Movies</h2>
+<div class="movies">
+
+<div class="card"><div class="movie-title">Ustad Hotel</div><div class="movie-info">A heartwarming story about dreams, family, and passion for cooking.</div></div>
+<div class="card"><div class="movie-title">96</div><div class="movie-info">A beautiful nostalgic love story about two classmates reconnecting.</div></div>
+<div class="card"><div class="movie-title">VIP (Velaiilla Pattadhari)</div><div class="movie-info">A motivational film about perseverance and self-belief.</div></div>
+<div class="card"><div class="movie-title">OK Kanmani</div><div class="movie-info">A modern romantic drama about relationships and independence.</div></div>
+<div class="card"><div class="movie-title">Soorarai Pottru</div><div class="movie-info">Inspiring story of a man chasing his dream of starting an airline.</div></div>
+<div class="card"><div class="movie-title">Kaaka Muttai</div><div class="movie-info">Two kids dream of tasting pizza in this emotional yet uplifting film.</div></div>
+<div class="card"><div class="movie-title">Abhiyum Naanum</div><div class="movie-info">A touching father-daughter relationship story.</div></div>
+<div class="card"><div class="movie-title">Thozha</div><div class="movie-info">A friendship story between a wealthy quadriplegic and his caretaker.</div></div>
+
+</div>
+</div>
+
+<!-- Telugu -->
+
+<div class="category">
+<h2>Telugu Movies</h2>
+<div class="movies">
+
+<div class="card"><div class="movie-title">Jersey</div><div class="movie-info">A father returns to cricket to fulfill his son's dream.</div></div>
+<div class="card"><div class="movie-title">Mahanati</div><div class="movie-info">Inspirational biography of legendary actress Savitri.</div></div>
+<div class="card"><div class="movie-title">Fidaa</div><div class="movie-info">A feel-good romantic drama set in rural Telangana.</div></div>
+<div class="card"><div class="movie-title">Dear Comrade</div><div class="movie-info">Story of love, struggle, and emotional growth.</div></div>
+<div class="card"><div class="movie-title">Leader</div><div class="movie-info">A young man enters politics to bring change.</div></div>
+<div class="card"><div class="movie-title">Happy Days</div><div class="movie-info">A nostalgic story about college friendships.</div></div>
+<div class="card"><div class="movie-title">Ala Vaikunthapurramuloo</div><div class="movie-info">A family entertainer with humor and emotions.</div></div>
+<div class="card"><div class="movie-title">Godavari</div><div class="movie-info">A peaceful romantic journey set on a river cruise.</div></div>
+
+</div>
+</div>
+
+<!-- Hindi -->
+
+<div class="category">
+<h2>Hindi Movies</h2>
+<div class="movies">
+
+<div class="card"><div class="movie-title">3 Idiots</div><div class="movie-info">A motivational story about friendship and pursuing passion.</div></div>
+<div class="card"><div class="movie-title">Taare Zameen Par</div><div class="movie-info">A touching story about understanding children's talents.</div></div>
+<div class="card"><div class="movie-title">Zindagi Na Milegi Dobara</div><div class="movie-info">Three friends rediscover life during a road trip.</div></div>
+<div class="card"><div class="movie-title">Queen</div><div class="movie-info">A woman discovers independence through solo travel.</div></div>
+<div class="card"><div class="movie-title">Barfi!</div><div class="movie-info">A charming love story full of warmth and positivity.</div></div>
+<div class="card"><div class="movie-title">Chhichhore</div><div class="movie-info">A story about friendship and handling failure.</div></div>
+<div class="card"><div class="movie-title">Dear Zindagi</div><div class="movie-info">A film about mental health and self-discovery.</div></div>
+<div class="card"><div class="movie-title">Dil Chahta Hai</div><div class="movie-info">A modern friendship story about life choices.</div></div>
+
+</div>
+</div>
+
+<!-- Marathi -->
+
+<div class="category">
+<h2>Marathi Movies</h2>
+<div class="movies">
+
+<div class="card"><div class="movie-title">Sairat</div><div class="movie-info">A powerful love story challenging social norms.</div></div>
+<div class="card"><div class="movie-title">Natsamrat</div><div class="movie-info">A retired actor reflects on life and relationships.</div></div>
+<div class="card"><div class="movie-title">Court</div><div class="movie-info">A realistic drama about the Indian legal system.</div></div>
+<div class="card"><div class="movie-title">Timepass</div><div class="movie-info">A light-hearted teenage love story.</div></div>
+<div class="card"><div class="movie-title">Balak Palak</div><div class="movie-info">A coming-of-age story about teenage curiosity.</div></div>
+<div class="card"><div class="movie-title">Katyar Kaljat Ghusali</div><div class="movie-info">A musical drama about rivalry between classical singers.</div></div>
+<div class="card"><div class="movie-title">Ventilator</div><div class="movie-info">A family drama exploring relationships and emotions.</div></div>
+<div class="card"><div class="movie-title">Fandry</div><div class="movie-info">A socially powerful story about caste discrimination.</div></div>
+
+</div>
+</div>
+
+<!-- Hollywood -->
+
+<div class="category">
+<h2>Hollywood Movies</h2>
+<div class="movies">
+
+<div class="card"><div class="movie-title">The Pursuit of Happyness</div><div class="movie-info">A motivational story about perseverance.</div></div>
+<div class="card"><div class="movie-title">Forrest Gump</div><div class="movie-info">A heartwarming life journey.</div></div>
+<div class="card"><div class="movie-title">The Secret Life of Walter Mitty</div><div class="movie-info">A man finds adventure beyond his imagination.</div></div>
+<div class="card"><div class="movie-title">The Intouchables</div><div class="movie-info">An inspiring friendship story.</div></div>
+<div class="card"><div class="movie-title">Chef</div><div class="movie-info">A chef rediscovers his passion for cooking.</div></div>
+<div class="card"><div class="movie-title">Yes Man</div><div class="movie-info">A comedy about saying yes to life.</div></div>
+<div class="card"><div class="movie-title">The Shawshank Redemption</div><div class="movie-info">A story of hope and resilience.</div></div>
+<div class="card"><div class="movie-title">Soul</div><div class="movie-info">A beautiful animated film about purpose and life.</div></div>
+
+</div>
+</div>
+
+<!-- Punjabi -->
+
+<div class="category">
+<h2>Punjabi Movies</h2>
+<div class="movies">
+
+<div class="card"><div class="movie-title">Carry On Jatta</div><div class="movie-info">A hilarious Punjabi comedy entertainer.</div></div>
+<div class="card"><div class="movie-title">Angrej</div><div class="movie-info">A charming period romance set in Punjab.</div></div>
+<div class="card"><div class="movie-title">Qismat</div><div class="movie-info">A touching romantic drama about destiny.</div></div>
+<div class="card"><div class="movie-title">Ardaas</div><div class="movie-info">A spiritual and emotional drama.</div></div>
+<div class="card"><div class="movie-title">Chal Mera Putt</div><div class="movie-info">A story about Punjabi immigrants in the UK.</div></div>
+<div class="card"><div class="movie-title">Sufna</div><div class="movie-info">A beautiful emotional love story.</div></div>
+<div class="card"><div class="movie-title">Jatt & Juliet</div><div class="movie-info">A romantic comedy loved by audiences.</div></div>
+<div class="card"><div class="movie-title">Nikka Zaildar</div><div class="movie-info">A fun family comedy about traditions and love.</div></div>
+
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
+{% endblock content %}

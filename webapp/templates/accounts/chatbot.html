@@ -1,0 +1,113 @@
+{%  extends 'accounts/main.html' %}
+{%load static%}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://img.freepik.com/free-photo/cool-geometric-triangular-figure-neon-laser-light-great-backgrounds-wallpapers_181624-9331.jpg');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+        #chatbox {
+            width: 50%;
+            height: 350px;
+            border: 5px solid #333;
+            background: white;
+            padding: 10px;
+            overflow-y: auto;
+            margin: auto;
+            text-align: left;
+        }
+        .button-container button {
+            margin: 5px;
+            padding: 10px;
+            border: none;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .button-container button:hover {
+            background: #0056b3;
+        }
+    </style>
+    <style>
+.chatbot-title{
+    color: white;
+}
+</style>
+</head>
+<body>
+
+<h1 class="chatbot-title">Chatbot</h1>
+    <div id="chatbox"></div>
+    <div class="button-container">
+        <button onclick="sendMessage('Hello')">Hello</button>
+        <button onclick="sendMessage('Depression')">Depression Detect</button>
+        <button onclick="sendMessage('Hospital')">Hospital</button>
+        <button onclick="sendMessage('Feedback')">Feedback</button>
+        <button onclick="sendMessage('Services')">Services</button>
+        <button onclick="sendMessage('Bye')">Bye</button>
+    </div>
+
+    <script>
+        function sendMessage(message) {
+            let chatbox = document.getElementById("chatbox");
+            let userMessage = `<p><strong>You:</strong> ${message}</p>`;
+            chatbox.innerHTML += userMessage;
+
+        let responses = {
+    "hello": "Hello! Welcome to our Chatbot. How can I assist you today?",
+    "bye": "Goodbye! Stay healthy and take care!",
+    "depression": "Depression Module:<a class='nav-link' href='{% url 'home' %}'>Depression Detection </a>",
+    "hospital": "Hospital Module:<a class='nav-link' href='{% url 'home1' %}'>Hospital Recommendation </a>",
+        "feedback": "Feedback Module:<a class='nav-link' href='{% url 'feedback' %}'>Feedback </a>",
+    "services": "Our services:<br>1. Depression&nbsp;<a class='nav-link' href='{% url 'home' %}'>Depression Detection </a><br>2. Hospital&nbsp;<a class='nav-link' href='{% url 'home1' %}'>Hospital Recommendation</a><br>3. Feedback&nbsp;<a class='nav-link' href='{% url 'feedback' %}'>Feedback Form</a>"
+};
+
+
+            if (responses[message.toLowerCase()]) {
+                chatbox.innerHTML += `<p><strong>Bot:</strong> ${responses[message.toLowerCase()]}</p>`;
+            } else if (disease_links[message.toLowerCase()]) {
+                let youtubeLink = disease_links[message.toLowerCase()];
+                window.open(youtubeLink, "_blank");
+                chatbox.innerHTML += `<p><strong>Bot:</strong> <a href="${youtubeLink}" target="_blank">Click here to watch the video</a></p>`;
+            } else {
+                fetch("/chatbot-response", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ user_message: message })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    let botReply = `<p><strong>Bot:</strong> ${data.bot_reply}</p>`;
+                    chatbox.innerHTML += botReply;
+                    chatbox.scrollTop = chatbox.scrollHeight;
+                })
+                .catch(error => console.error("Error:", error));
+            }
+        }
+    </script>
+</body>
+</html>
+{% endblock content %}
+
+
+
+
+
+
+
+
+
+
+
+

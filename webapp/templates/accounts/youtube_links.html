@@ -1,0 +1,162 @@
+{% extends 'accounts/main.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Motivational Videos</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background-image:url("https://media.istockphoto.com/id/1192362959/vector/blueprint-paper-hd-background.jpg?s=612x612&w=0&k=20&c=BNzuftJPJ77C1Gmp93skQJuYdh9G-hTAfSrmeRQcIig=");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+.overlay{
+    background:transparent;
+    min-height:100vh;
+    padding:40px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+h1{
+    color:white;
+    margin-bottom:40px;
+}
+
+.video-buttons{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    width:80%;
+}
+
+.btn-card{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0px 8px 20px rgba(0,0,0,0.4);
+    transition:0.3s;
+}
+
+.btn-card:hover{
+    transform:translateY(-5px);
+}
+
+.btn-card h3{
+    margin-bottom:10px;
+}
+
+.btn-card p{
+    font-size:14px;
+    color:#555;
+    margin-bottom:15px;
+}
+
+.watch-btn{
+    text-decoration:none;
+    background:#ff0000;
+    color:white;
+    padding:12px 25px;
+    border-radius:6px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.watch-btn:hover{
+    background:#cc0000;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h1>Motivational Videos</h1>
+
+<div class="video-buttons">
+
+<div class="btn-card">
+<h3>Motivation Video 1</h3>
+<p>Learn how to stay consistent and build discipline in your daily life.</p>
+<a class="watch-btn" href="https://youtu.be/umpj18M1VO8?si=WerWOPKv0WXKfOIz" target="_blank">
+Watch on YouTube
+</a>
+</div>
+
+<div class="btn-card">
+<h3>Motivation Video 2</h3>
+<p>Understand how to overcome negative thoughts and stay mentally strong.</p>
+<a class="watch-btn" href="https://www.youtube.com/watch?v=d96akWDnx0w" target="_blank">
+Watch on YouTube
+</a>
+</div>
+
+<div class="btn-card">
+<h3>Motivation Video 3</h3>
+<p>Get inspired to push beyond your limits and achieve your goals.</p>
+<a class="watch-btn" href="https://www.youtube.com/watch?v=1I9ADpXbD6c" target="_blank">
+Watch on YouTube
+</a>
+</div>
+
+<div class="btn-card">
+<h3>Motivation Video 4</h3>
+<p>Learn the importance of self-belief and confidence in tough times.</p>
+<a class="watch-btn" href="https://www.youtube.com/watch?v=eAK14VoY7C0" target="_blank">
+Watch on YouTube
+</a>
+</div>
+
+<div class="btn-card">
+<h3>Motivation Video 5</h3>
+<p>Discover how small daily habits can lead to big success.</p>
+<a class="watch-btn" href="https://www.youtube.com/watch?v=IDPDEKtd2yM" target="_blank">
+Watch on YouTube
+</a>
+</div>
+
+<div class="btn-card">
+<h3>Motivation Video 6</h3>
+<p>Stay focused and motivated even when facing challenges.</p>
+<a class="watch-btn" href="https://www.youtube.com/watch?v=ga-MniJxQz8" target="_blank">
+Watch on YouTube
+</a>
+</div>
+
+<div class="btn-card">
+<h3>Motivation Video 7</h3>
+<p>Learn how to manage stress and stay calm under pressure.</p>
+<a class="watch-btn" href="https://www.youtube.com/watch?v=-GXfLY4-d8w" target="_blank">
+Watch on YouTube
+</a>
+</div>
+
+<div class="btn-card">
+<h3>Motivation Video 8</h3>
+<p>Get inspired to never give up and keep moving forward.</p>
+<a class="watch-btn" href="https://www.youtube.com/watch?v=lJCUC0mRkPo" target="_blank">
+Watch on YouTube
+</a>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
+
+{% endblock content %}

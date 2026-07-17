@@ -1,0 +1,183 @@
+{% extends 'accounts/main.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>High Risk - Safe Movie Recommendations</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #89f7fe, #66a6ff);
+    padding: 20px;
+}
+
+/* 🔥 Platform Buttons */
+.platforms {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.platform-btn {
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.prime { background: #0f79af; }
+.netflix { background: #e50914; }
+.youtube { background: #ff0000; }
+
+.platform-btn:hover {
+    opacity: 0.85;
+}
+
+.title {
+    font-size: 30px;
+    color: #222;
+    border-bottom: 2px solid #222;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    padding: 15px;
+    width: 250px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin: 0;
+}
+</style>
+
+</head>
+
+<body>
+
+<br><br><br>
+
+<!-- 🔥 Platforms Section -->
+<div class="platforms">
+    <a class="platform-btn prime" href="https://www.primevideo.com/offers/nonprimehomepage/ref=dv_web_force_root" target="_blank">
+        Watch on Amazon Prime
+    </a>
+
+    <a class="platform-btn netflix" href="https://www.netflix.com/in/" target="_blank">
+        Watch on Netflix
+    </a>
+
+    <a class="platform-btn youtube" href="https://www.youtube.com/" target="_blank">
+        Watch on YouTube
+    </a>
+</div>
+
+<div class="title">High Risk - Feel Good & Light Movies</div>
+<br>
+
+<div class="container">
+
+<div class="card">
+<h3>Hera Pheri</h3>
+<p>Classic comedy that guarantees laughter.</p>
+</div>
+
+<div class="card">
+<h3>Jathi Ratnalu</h3>
+<p>A simple comedy full of fun and laughter.</p>
+</div>
+
+<div class="card">
+<h3>Boss Engira Bhaskaran</h3>
+<p>Fun-filled comedy entertainer.</p>
+</div>
+
+<div class="card">
+<h3>Carry On Jatta</h3>
+<p>Punjabi comedy with hilarious situations.</p>
+</div>
+
+<div class="card">
+<h3>Nuvvu Naaku Nachav</h3>
+<p>Simple and feel-good romantic story.</p>
+</div>
+
+<div class="card">
+<h3>Jatra</h3>
+<p>Light Marathi comedy with positive vibes.</p>
+</div>
+
+<div class="card">
+<h3>Phir Hera Pheri</h3>
+<p>Sequel full of comedy and chaos with no heavy emotions.</p>
+</div>
+
+<div class="card">
+<h3>Golmaal: Fun Unlimited</h3>
+<p>A fun comedy packed with humor and light moments.</p>
+</div>
+
+<div class="card">
+<h3>Dhamaal</h3>
+<p>Crazy adventure comedy with pure entertainment.</p>
+</div>
+
+<div class="card">
+<h3>F2: Fun and Frustration</h3>
+<p>A colorful and entertaining family comedy.</p>
+</div>
+
+<div class="card">
+<h3>Kalakalappu</h3>
+<p>Fast-paced Tamil comedy with fun characters.</p>
+</div>
+
+<div class="card">
+<h3>Varuthapadatha Valibar Sangam</h3>
+<p>A light rural comedy with humor and simplicity.</p>
+</div>
+
+<div class="card">
+<h3>Jatt and Juliet</h3>
+<p>A fun Punjabi romantic comedy with positive vibes.</p>
+</div>
+
+<div class="card">
+<h3>Nikka Zaildar</h3>
+<p>A humorous Punjabi story with entertaining twists.</p>
+</div>
+
+<div class="card">
+<h3>Poshter Girl</h3>
+<p>A light Marathi social comedy with a positive message.</p>
+</div>
+
+<div class="card">
+<h3>Welcome</h3>
+<p>A comedy entertainer with funny characters and situations.</p>
+</div>
+
+</div>
+
+</body>
+</html>
+
+{% endblock content %}
